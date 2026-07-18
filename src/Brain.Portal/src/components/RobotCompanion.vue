@@ -1,0 +1,10 @@
+<template>
+  <div class="robot-companion" role="img" aria-label="Astra robot companion for the conversation panel">
+    <div class="robot-aura" aria-hidden="true"></div>
+    <div class="robot-head" aria-hidden="true"><span class="robot-antenna"></span><span class="robot-eye eye-left"></span><span class="robot-eye eye-right"></span><span class="robot-mouth"></span></div>
+    <span class="robot-label">ASTRA BOT <small>READY</small></span>
+  </div>
+</template>
+<style scoped>
+.robot-companion{position:relative;height:120px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--galaxy-border);border-radius:var(--radius-md);background:radial-gradient(circle at 50% 45%,var(--alpha-violet),transparent 55%),var(--galaxy-bg);margin-top:14px}.robot-aura{position:absolute;width:94px;height:94px;border:1px solid color-mix(in srgb,var(--galaxy-cyan) 45%,transparent);border-radius:50%;box-shadow:0 0 28px var(--alpha-cyan);animation:robot-pulse 3s ease-in-out infinite}.robot-head{position:relative;width:58px;height:48px;border:2px solid var(--galaxy-cyan);border-radius:15px 15px 19px 19px;background:linear-gradient(145deg,var(--galaxy-surface-raised),var(--galaxy-bg));box-shadow:0 0 18px var(--alpha-cyan)}.robot-antenna{position:absolute;width:2px;height:10px;background:var(--galaxy-cyan);top:-11px;left:27px}.robot-antenna:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--galaxy-magenta);top:-4px;left:-2px;box-shadow:0 0 8px var(--galaxy-magenta)}.robot-eye{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--galaxy-cyan);top:17px;box-shadow:0 0 8px currentColor}.eye-left{left:14px}.eye-right{right:14px}.robot-mouth{position:absolute;width:20px;height:4px;border-bottom:2px solid var(--galaxy-violet);bottom:11px;left:17px}.robot-label{position:absolute;bottom:8px;color:var(--galaxy-text-muted);font:600 .55rem var(--font-mono);letter-spacing:.12em}.robot-label small{color:var(--galaxy-success);margin-left:6px}@keyframes robot-pulse{50%{transform:scale(1.07);opacity:.7}}@media(prefers-reduced-motion:reduce){.robot-aura{animation:none}}
+</style>
