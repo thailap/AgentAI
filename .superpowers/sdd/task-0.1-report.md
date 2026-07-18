@@ -37,3 +37,12 @@ Commit SHA: `42103e757da45358864334fa28af79dc7b592edc`
 - Removed only generated .NET artifacts from Git tracking; source and documentation were preserved.
 - Re-ran restore, architecture tests (2 passed) and Release build (0 warnings, 0 errors), all exit 0.
 - Updated AgySelfScore: 94/100.
+
+## CR-002 remediation
+
+- Added full dependency matrix architecture test (3 filtered tests pass including matrix and isolation).
+- Preserved initial RED output at `evidence/phase-0/task-0.1/tdd-red.txt`.
+- Removed all generated template `Class1.cs` and `UnitTest1.cs` files.
+- Verification: restore exit 0; filtered architecture tests 3 passed; full unit tests 3 passed; Release build exit 0 with 0 warnings/errors.
+- Reviewed commit range: `8154984`..`HEAD` (remediation commits included).
+- Updated AgySelfScore: 96/100.

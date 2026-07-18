@@ -1,4 +1,5 @@
 using Xunit;
+using System.Xml.Linq;
 
 namespace Brain.UnitTests.Architecture;
 
@@ -29,6 +30,29 @@ public sealed class ProjectDependencyTests
         {
             var content = File.ReadAllText(Path.Combine(root, "src", project, project + ".csproj"));
             Assert.DoesNotContain("Brain.Infrastructure", content, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
+    [Fact]
+    public void Project_dependency_matrix_is_enforced()
+    {
+        var root = FindRepositoryRoot();
+        var expected = new Dictionary<string, string[]>(StringComparer.Ordinal)
+        {
+            ["Brain.Domain"] = ["Brain.SharedKernel"],
+            ["Brain.Application"] = ["Brain.Domain", "Brain.SharedKernel"],
+            ["Brain.Infrastructure"] = ["Brain.Application", "Brain.Domain"],
+            ["Brain.Api"] = ["Brain.Application", "Brain.SharedKernel"],
+            ["Brain.Mcp"] = ["Brain.Application", "Brain.SharedKernel"]
+        };
+
+        foreach (var (project, allowed) in expected)
+        {
+            var path = Path.Combine(root, "src", project, project + ".csproj");
+            var references = XDocument.Load(path).Descendants("ProjectReference")
+                .Select(x => Path.GetFileNameWithoutExtension((string?)x.Attribute("Include") ?? string.Empty))
+                .ToHashSet(StringComparer.Ordinal);
+            Assert.Equal(allowed.OrderBy(x => x), references.OrderBy(x => x));
         }
     }
 

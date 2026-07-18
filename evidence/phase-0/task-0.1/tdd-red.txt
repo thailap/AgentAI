@@ -1,0 +1,10 @@
+Command: dotnet test tests/Brain.UnitTests/Brain.UnitTests.csproj --no-restore
+Exit code: 1
+Expected RED before scaffolding: Required_projects_exist failed; all six required project files were missing.
+Failures:
+- src/Brain.SharedKernel/Brain.SharedKernel.csproj
+- src/Brain.Domain/Brain.Domain.csproj
+- src/Brain.Application/Brain.Application.csproj
+- src/Brain.Infrastructure/Brain.Infrastructure.csproj
+- src/Brain.Api/Brain.Api.csproj
+- src/Brain.Mcp/Brain.Mcp.csproj
