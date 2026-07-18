@@ -1,0 +1,3 @@
+dotnet restore Brain.slnx: exit 0
+Filtered tests: exit 0, 1 passed
+Full unit tests: exit 0, 7 passed

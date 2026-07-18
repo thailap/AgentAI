@@ -1,0 +1,2 @@
+Initial command: dotnet test ...EffectiveRuleResolverTests --no-restore
+Exit 1: missing Brain.Application/Policies and Brain.Domain/Policies types.
