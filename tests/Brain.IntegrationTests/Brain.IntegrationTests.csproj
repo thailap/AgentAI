@@ -8,6 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Brain.Infrastructure\Brain.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Brain.Application\Brain.Application.csproj" />
     <PackageReference Include="coverlet.collector" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit" />
