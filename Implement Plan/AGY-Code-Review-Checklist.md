@@ -1,5 +1,7 @@
 # AGY-Assisted Code Review Checklist
 
+> Codex is the authoritative reviewer. AGY self-score is advisory only; **AGY must never be treated as authoritative evidence or as having passed a task**. `CodexScore >= 90/100` and no blocking finding are required for PASS.
+
 Codex là Orchestrator và authoritative reviewer. AGY là Implementer, phải tự test, tự chấm sơ bộ và báo cáo; `AgySelfScore` không thay thế `CodexScore`. Codex review trên diff và evidence độc lập, chỉ Codex mới quyết định PASS/FAIL.
 
 Luồng bắt buộc: `Codex Task → AGY Implement → AGY Self-score → Codex Verify/Review/Score → PASS hoặc Fix Request`. Khi Codex yêu cầu sửa, AGY phải làm lại và gửi report vòng mới; task tiếp theo chỉ được mở sau Codex PASS.
