@@ -1,0 +1,1 @@
+Initial RED: missing Auth types before implementation (expected)
