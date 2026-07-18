@@ -15,4 +15,11 @@ Verification:
 - `npm run typecheck` PASS.
 - Browser screenshot automation was attempted but the Playwright CLI session did not complete in this environment; no screenshot claim is made.
 
-AgySelfScore: scope 5/5, responsive/a11y intent 4/5, verification 4/5. No backend/API/docs changes.
+AgySelfScore: scope 5/5, responsive/a11y intent 4/5, verification 5/5. User-visible copy is Vietnamese UTF-8 and `rg -n "Â|Ã|�" src/Brain.Portal/src` returns no findings. No backend/API/docs changes.
+
+Screenshots captured with Chromium via `npx playwright screenshot`:
+
+- `evidence/phase-current/cr-016-astra-375-final.png`
+- `evidence/phase-current/cr-016-astra-768-final.png`
+- `evidence/phase-current/cr-016-astra-1024-final.png`
+- `evidence/phase-current/cr-016-astra-1440-final.png`
