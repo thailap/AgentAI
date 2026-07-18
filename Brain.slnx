@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Brain.Api/Brain.Api.csproj" />
+    <Project Path="src/Brain.Application/Brain.Application.csproj" />
+    <Project Path="src/Brain.Domain/Brain.Domain.csproj" />
+    <Project Path="src/Brain.Infrastructure/Brain.Infrastructure.csproj" />
+    <Project Path="src/Brain.Mcp/Brain.Mcp.csproj" />
+    <Project Path="src/Brain.SharedKernel/Brain.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Brain.ContractTests/Brain.ContractTests.csproj" />
+    <Project Path="tests/Brain.IntegrationTests/Brain.IntegrationTests.csproj" />
+    <Project Path="tests/Brain.UnitTests/Brain.UnitTests.csproj" />
+  </Folder>
+</Solution>

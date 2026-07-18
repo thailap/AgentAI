@@ -1,0 +1,16 @@
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\bin\Release\net10.0\Brain.Domain.deps.json
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\bin\Release\net10.0\Brain.Domain.dll
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\bin\Release\net10.0\Brain.Domain.pdb
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\bin\Release\net10.0\Brain.SharedKernel.dll
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\bin\Release\net10.0\Brain.SharedKernel.pdb
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Domain.csproj.AssemblyReference.cache
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Domain.AssemblyInfoInputs.cache
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Domain.AssemblyInfo.cs
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Domain.csproj.CoreCompileInputs.cache
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Domain.sourcelink.json
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Do.7802EF93.Up2Date
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Domain.dll
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\refint\Brain.Domain.dll
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\Brain.Domain.pdb
+D:\Project\AGGROW\AGENTAI\src\Brain.Domain\obj\Release\net10.0\ref\Brain.Domain.dll

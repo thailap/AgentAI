@@ -5,7 +5,7 @@
 | Thuộc tính | Giá trị |
 | --- | --- |
 | Tên sản phẩm | AGGROW Brain Wiki |
-| Phiên bản BRD | 1.1 |
+| Phiên bản BRD | 1.2 |
 | Trạng thái | Đề xuất triển khai |
 | Chủ sở hữu dữ liệu | Tổ chức vận hành; AGGROW là workspace mặc định đầu tiên |
 | Brain Agent mặc định | Agy (Antigravity CLI) |
@@ -365,6 +365,8 @@ Application port tối thiểu cho adapter AI Assistant:
 - Redaction trước khi persistence và trước khi stream log.
 - Scope manifest định nghĩa path, command và network policy được phép.
 - Agent Runner chỉ pull job đã xác thực hoặc nhận job qua channel có chữ ký.
+- AGY Coordinator được phép fan-out nhiều AGY sub-agent có scope, file ownership và dependency graph riêng; chỉ fan-out task độc lập, không cho hai agent ghi cùng file.
+- AGY Coordinator phải fan-in, kiểm tra conflict và chạy verification hợp nhất; report của sub-agent chỉ là input, không phải PASS.
 - Không cho Portal gửi shell command tùy ý trực tiếp đến máy developer.
 - Audit event append-only cho thay đổi quyền, approval, task và dataset.
 - Artifact có checksum, content type allowlist và giới hạn dung lượng.
@@ -538,7 +540,11 @@ Một task triển khai Brain Wiki chỉ hoàn thành khi:
 - Security/scope/audit checks PASS.
 - Evidence được đính kèm vào Task Workspace.
 - Reviewer độc lập chấm đạt ngưỡng.
-- Reviewer dùng checklist có trọng số và tổng điểm tối thiểu 90/100; Critical issue hoặc scope/security failure luôn làm gate FAIL dù tổng điểm đạt.
+- Codex là Orchestrator/Task Owner và authoritative reviewer: nhận yêu cầu, phân tích, lập plan, tạo task, review, chấm điểm và quyết định PASS/FAIL.
+- AGY là Implementer: nhận task có scope rõ, viết code/test, chạy verification, tự chấm `AgySelfScore` và gửi report về Codex. AGY self-score không phải bằng chứng PASS.
+- Codex chạy/đối chiếu verification độc lập và chấm `CodexScore` theo thang 100. Chỉ `CodexScore >=90`, không còn objection/Critical finding và evidence đầy đủ mới PASS.
+- Nếu dưới 90 hoặc có yêu cầu sửa, Codex trả task về AGY ở trạng thái `fixing`; AGY phải làm lại và báo cáo vòng mới. Codex chỉ mở task tiếp theo sau khi task hiện tại PASS.
+- Nếu blocker cần credential/quyết định, chuyển `Blocked` cho human owner, không tự đóng hoặc bỏ qua task.
 - Không còn blocker hoặc issue bắt buộc trong phạm vi task.
 
 ### 23.1. Quy tắc tái sử dụng và phân chia trách nhiệm
@@ -551,3 +557,11 @@ Một task triển khai Brain Wiki chỉ hoàn thành khi:
 - AGY Code Review độc lập kiểm tra scope, kiến trúc, reuse, security, test, API contract, UI/visual QA và evidence; không tự review code do chính reviewer tạo.
 - Thang điểm: đúng nghiệp vụ 25, kiến trúc/reuse 20, security/isolation 15, test/evidence 20, API/compatibility 10, maintainability/documentation 10.
 - Checklist và score report phải ghi finding theo mức `Critical`, `Important`, `Minor`, file/vị trí, bằng chứng và trạng thái xử lý.
+
+### 23.2. Multi-agent và Galaxy UI/UX
+
+- Codex là Orchestrator; AGY Coordinator phân rã task và điều phối các AGY sub-agent. Sub-agent phải có `AgentId`, `ParentTaskId`, `ScopeManifest`, `OwnedFiles`, `ForbiddenFiles`, `Branch/Worktree` và evidence riêng.
+- Fan-out chỉ được phép khi dependency và file ownership không giao nhau. Shared contract, migration và shared design token có một owner duy nhất hoặc phải chạy tuần tự.
+- UI/UX phải qua design brief và review trước implementation; ưu tiên Hallmark, Design Taste và browser visual QA. Thiếu skill bao phủ mới được cài thêm skill.
+- Galaxy là design direction: deep-space layered background, cyan/violet/magenta accent có WCAG AA, typography dễ đọc, glow tiết chế, reduced-motion fallback, keyboard/focus state và không để decoration che business data.
+- Các màn hình phải biểu đạt active agent, task orbit/pipeline, blocker, review score, evidence và project scope bằng text/icon/state rõ ràng, không phụ thuộc màu đơn thuần.

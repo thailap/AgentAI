@@ -8,6 +8,8 @@
 
 **Tech Stack:** .NET 10 LTS, ASP.NET Core Minimal API, PostgreSQL, Entity Framework Core/Npgsql, Redis, `Microsoft.AspNetCore.OpenApi`, `Scalar.AspNetCore`, MCP C# SDK, xUnit, WebApplicationFactory, Testcontainers, Docker Compose.
 
+**Execution Model:** Codex điều phối AGY Coordinator. AGY Coordinator được phép fan-out nhiều AGY sub-agent cho các task độc lập; mỗi sub-agent có scope/file ownership/evidence riêng. Coordinator chịu trách nhiệm hợp nhất, giải quyết conflict, chạy verification và gửi một report duy nhất cho Codex.
+
 ## Global Constraints
 
 - AGGROW chỉ là workspace đầu tiên; domain không hard-code tên AGGROW.
@@ -19,7 +21,16 @@
 - API key chỉ lưu hash, có expiry/revoke/rotation và project allowlist.
 - Mọi mutation phải có audit và hỗ trợ `Idempotency-Key` ở các operation đã quy định.
 - Shared formatter, pagination, Problem Details, redaction và correlation context phải tái sử dụng.
-- Agent chủ chịu trách nhiệm implementation/evidence; AGY Code Review độc lập chấm tối thiểu 90/100. Critical, scope hoặc security failure luôn FAIL.
+- Codex là Orchestrator/Task Owner: nhận yêu cầu, phân tích, lập plan, tạo task, review và quyết định PASS/FAIL. AGY là Implementer: nhận task có scope rõ, viết code/test, chạy verification, tự chấm sơ bộ và gửi report về Codex.
+- Điểm AGY chỉ là self-score tham khảo. Codex phải review độc lập trên diff và evidence, chấm theo thang Codex 100 điểm. Chỉ `CodexScore >= 90`, không còn objection và evidence độc lập PASS mới được PASS task.
+- Nếu CodexScore < 90 hoặc còn finding/objection, Codex trả task về AGY với danh sách yêu cầu sửa; AGY phải implement lại và gửi report mới. Codex lặp vòng này cho đến khi PASS hoặc blocker thật sự cần human decision.
+- Codex chỉ tạo task tiếp theo sau khi task hiện tại PASS; không được bỏ qua task FAIL để tiếp tục chuỗi phụ thuộc.
+- AGY sub-agent chỉ được chạy song song khi không có dependency hoặc shared-file conflict; task phụ thuộc phải chờ upstream PASS.
+- Mỗi sub-agent phải có `AgentId`, `ParentTaskId`, `ScopeManifest`, `OwnedFiles`, `Branch/Worktree`, `Commands`, `Evidence` và `Status`.
+- Không cho hai sub-agent ghi cùng một file; shared contract/schema phải có một owner duy nhất hoặc được serialize qua Coordinator.
+- Coordinator không được tin report của sub-agent nếu chưa kiểm tra diff và chạy verification hợp nhất.
+- Khi một sub-agent fail, Coordinator chỉ retry task đó hoặc reassign; không reset/xóa thay đổi của sub-agent khác.
+- Sub-agent UI/UX phải dùng Design Taste + Hallmark; sub-agent API/quality dùng Superpowers + TDD; visual QA dùng Browser/Playwright.
 - Không thay đổi database, security, deployment hoặc business rule ngoài task nếu chưa có approval.
 
 ---
@@ -64,6 +75,19 @@
 - [ ] **Step 2:** Ghi mandatory checks: build, unit, integration, contract, isolation, secret scan, OpenAPI, Scalar, MCP handshake, browser/API smoke.
 - [ ] **Step 3:** Ghi finding format gồm severity, file/line, evidence, owner, due phase, status.
 - [ ] **Step 4:** Ghi evidence naming `evidence/<phase>/<task>/<timestamp>-<check>.json|txt|png` và rule không claim PASS nếu thiếu output command.
+
+### Task 0.3: AGY multi-agent orchestration policy
+
+**Files:**
+- Create: `Implement Plan/AGY-Multi-Agent-Policy.md`
+- Create: `Implement Plan/AGY-Agent-Task-Template.md`
+- Create: `Implement Plan/AGY-Agent-Dependency-Graph.md`
+
+- [ ] **Step 1:** Định nghĩa role `AGY-Coordinator`, `AGY-Implementer`, `AGY-UIUX`, `AGY-TestQA`, `AGY-Docs` và quyền của từng role.
+- [ ] **Step 2:** Định nghĩa fan-out rule: chỉ tách task độc lập; mỗi agent có owned files, forbidden files, acceptance criteria và timeout.
+- [ ] **Step 3:** Định nghĩa fan-in rule: Coordinator kiểm tra conflict, chạy full verification và tạo merged report; report con không được coi là PASS.
+- [ ] **Step 4:** Định nghĩa retry/reassign và trạng thái `queued`, `running`, `self_review`, `blocked`, `merged`, `rejected`.
+- [ ] **Step 5:** Viết ví dụ dependency graph cho một task API + UI + test chạy song song; chạy policy lint để không có duplicate ownership.
 
 ## Phase 1 — Core domain, workspace/project isolation và API client
 
@@ -246,6 +270,24 @@
 - [ ] **Step 3:** Put data access in a feature service/composable; shared partials/components must have one responsibility and stable input contract.
 - [ ] **Step 4:** Run browser smoke at all four breakpoints and save screenshots under `evidence/phase-5/portal/`; this task is skipped if Portal is not approved for the current delivery.
 
+### Task 5.3: Galaxy UI/UX design system
+
+**Files:**
+- Create: `docs/design/brain-galaxy-uiux.md`
+- Create: `src/Brain.Portal/src/styles/galaxy-tokens.css`
+- Create: `src/Brain.Portal/src/styles/galaxy-utilities.css`
+- Create: `src/Brain.Portal/src/components/GalaxyShell.vue`
+- Create: `src/Brain.Portal/src/components/AgentConstellation.vue`
+- Create: `src/Brain.Portal/src/components/TaskOrbitCard.vue`
+- Test: `tests/Brain.ContractTests/GalaxyVisualChecklist.md`
+
+- [ ] **Step 1:** UIUX sub-agent dùng `brainstorming`, `hallmark` và `design-taste-frontend` để tạo design brief, information hierarchy, interaction states và anti-slop checklist; không viết code trước khi brief được Codex duyệt.
+- [ ] **Step 2:** Chốt Galaxy design tokens: nền deep-space nhiều lớp, accent cyan/violet/magenta có contrast đạt WCAG AA, typography rõ, glow dùng tiết chế, motion có reduced-motion fallback, và không dùng starfield gây nhiễu nội dung.
+- [ ] **Step 3:** Tạo visual states cho active agent, task pipeline, blocker, review score, evidence và project scope; mỗi trạng thái có text/icon không phụ thuộc màu.
+- [ ] **Step 4:** Implement shell/presentational components với props/emits rõ; data fetching nằm ở feature service/composable, không đặt trong partial/presentational component.
+- [ ] **Step 5:** Browser/Playwright sub-agent kiểm tra 375/768/1024/1440px, keyboard navigation, focus state, reduced motion và screenshot evidence.
+- [ ] **Step 6:** Codex review visual brief + screenshot trước khi cho phép task UI tiếp theo; nếu objection thì UIUX/implementer lặp lại.
+
 ## Phase 6 — Full verification and AGY Code Review
 
 ### Task 6.1: Verification matrix
@@ -260,18 +302,33 @@
 - [ ] **Step 3:** Run `pwsh -File scripts/verify.ps1`; expected exit code 0 and evidence files for every command.
 - [ ] **Step 4:** Run `pwsh -File scripts/secret-scan.ps1`; expected zero findings.
 
-### Task 6.2: AGY Code Review checkpoint
+### Task 6.2: AGY self-review và Codex authoritative review checkpoint
 
 **Files:**
 - Modify: `Implement Plan/AGY-Code-Review-Checklist.md`
 - Create: `evidence/final/agy-code-review-score.md`
 - Create: `evidence/final/final-checklist.md`
 
-- [ ] **Step 1:** Agent chủ cung cấp diff/file list, test outputs, OpenAPI JSON, MCP handshake output, isolation/security evidence và screenshots nếu Portal thuộc scope.
-- [ ] **Step 2:** Dispatch AGY Code Review với phạm vi exact phase/task; reviewer không sửa code trong lượt chấm đầu.
-- [ ] **Step 3:** Reviewer chấm theo 100-point rubric, ghi Critical/Important/Minor theo file/vị trí và kết luận PASS/FAIL.
-- [ ] **Step 4:** Nếu FAIL hoặc có Critical/Important, agent chủ viết regression test trước, sửa, chạy lại toàn bộ verification.
-- [ ] **Step 5:** Reviewer re-score; chỉ đóng phase khi tổng điểm >=90, không còn Critical/Important mở và checklist có evidence link.
+- [ ] **Step 1:** Codex tạo task từ requirement, ghi scope, acceptance criteria, files/routes, risk, test command, output contract và reviewer rubric.
+- [ ] **Step 2:** AGY implement đúng task scope, viết test trước code, chạy build/test/QA, tạo evidence và ghi `AgySelfScore` cùng report finding của chính AGY.
+- [ ] **Step 3:** Command runner hoặc Codex chạy lại verification độc lập trên diff AGY; lưu raw output trước khi chấm.
+- [ ] **Step 4:** Codex review diff, evidence và AGY report; chấm `CodexScore` theo rubric 100 điểm, ghi finding theo file/vị trí và đối chiếu từng claim.
+- [ ] **Step 5:** Nếu `CodexScore < 90`, có objection, Critical/Important finding hoặc evidence thiếu, Codex chuyển task về `fixing` với danh sách yêu cầu sửa cụ thể.
+- [ ] **Step 6:** AGY sửa theo yêu cầu, bổ sung regression test/evidence và gửi report vòng mới; lặp Step 2–5 cho đến khi `CodexScore >= 90` và Codex ghi `PASS`.
+- [ ] **Step 7:** Chỉ sau khi task PASS, Codex mới mở task phụ thuộc tiếp theo; nếu blocker cần credential/quyết định thì chuyển `Blocked` và báo human owner.
+
+### Task 6.3: Fan-in review cho nhiều AGY sub-agent
+
+**Files:**
+- Create: `evidence/final/agent-manifest.json`
+- Create: `evidence/final/merged-diff-report.md`
+- Modify: `Implement Plan/AGY-Code-Review-Checklist.md`
+
+- [ ] **Step 1:** Coordinator thu agent manifest, scope, owned files, branch/worktree, self-score và evidence của từng sub-agent.
+- [ ] **Step 2:** Kiểm tra duplicate ownership, forbidden path, uncommitted unrelated change và dependency order trước merge.
+- [ ] **Step 3:** Merge theo thứ tự dependency; nếu conflict thì Coordinator giải quyết bằng contract đã được Codex duyệt, không tự đổi business rule.
+- [ ] **Step 4:** Chạy full build/test/contract/security/visual QA trên trạng thái hợp nhất; report từng sub-agent chỉ là input.
+- [ ] **Step 5:** Gửi merged diff + raw evidence + AGY Coordinator report cho Codex chấm `CodexScore`; dưới 90 hoặc objection thì chỉ rõ sub-agent/task cần làm lại.
 
 ## Phase exit gates
 
@@ -281,7 +338,7 @@
 - Phase 3: REST/OpenAPI/Scalar/health contract PASS.
 - Phase 4: MCP `stdio` handshake/tool contract PASS; prohibited capability denial PASS.
 - Phase 5: shared SDK/utilities test PASS; Portal chỉ bắt buộc khi được đưa vào release scope.
-- Phase 6: full verification PASS và AGY score >=90/100.
+- Phase 6: full verification PASS, mọi task có `CodexScore >=90/100`, Codex ghi PASS, không còn objection/critical finding và human owner/lead reviewer xác nhận.
 
 ## Traceability
 
@@ -289,6 +346,5 @@
 - BRD REST/OpenAPI/Scalar: Tasks 2.2, 3.1, 3.2.
 - BRD MCP adapter: Task 4.1.
 - BRD reusable partial/service/CSS/utility/helper: Task 5.1, 5.2.
-- BRD agent/reviewer/evidence gate: Tasks 0.2, 6.1, 6.2.
+- BRD agent/reviewer/evidence gate: Tasks 0.2, 6.1, 6.2; Codex authoritative reviewer, AGY implementer/self-reviewer, task tiếp theo chỉ mở sau Codex PASS.
 - BRD security/audit/idempotency: Tasks 1.3, 2.2, 3.2, 4.1, 6.1.
-
