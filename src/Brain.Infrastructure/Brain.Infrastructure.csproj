@@ -5,6 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="..\Brain.Application\Brain.Application.csproj" /><ProjectReference Include="..\Brain.Domain\Brain.Domain.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\Brain.Application\Brain.Application.csproj" /><ProjectReference Include="..\Brain.Domain\Brain.Domain.csproj" /><PackageReference Include="Microsoft.EntityFrameworkCore" /><PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" /></ItemGroup>
 
 </Project>
