@@ -1,0 +1,10 @@
+/* Galaxy tokens: deep-space command deck */
+:root {
+  --galaxy-bg: #070b18; --galaxy-surface: #10182b; --galaxy-surface-raised: #17213a;
+  --galaxy-border: #2a3858; --galaxy-text: #f3f7ff; --galaxy-text-muted: #aab7d1;
+  --galaxy-cyan: #39d6ff; --galaxy-violet: #9b8cff; --galaxy-magenta: #f05bce;
+  --galaxy-success: #58e0a8; --galaxy-warning: #f6c85f; --galaxy-danger: #ff6b8a;
+  --focus-ring: #fff; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --font-body: Inter, ui-sans-serif, system-ui, sans-serif; --font-mono: "SFMono-Regular", Consolas, monospace;
+}
