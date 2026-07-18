@@ -29,4 +29,11 @@ Status: DONE
 - No runtime API/MCP protocol implementation in this task by design.
 - Generated template test files remain in integration/contract projects for later tasks.
 
-Commit SHA: see final commit.
+Commit SHA: `42103e757da45358864334fa28af79dc7b592edc`
+
+## Codex finding remediation
+
+- Added root `.gitignore` for `bin/`, `obj/`, `.vs/`, test results and user files.
+- Removed only generated .NET artifacts from Git tracking; source and documentation were preserved.
+- Re-ran restore, architecture tests (2 passed) and Release build (0 warnings, 0 errors), all exit 0.
+- Updated AgySelfScore: 94/100.
