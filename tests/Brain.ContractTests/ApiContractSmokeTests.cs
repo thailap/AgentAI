@@ -12,6 +12,10 @@ public sealed class ApiContractSmokeTests
 
         Assert.Contains("/health/live", program, StringComparison.Ordinal);
         Assert.Contains("/api/v1/tasks", program, StringComparison.Ordinal);
+        Assert.Contains("Idempotency-Key", program, StringComparison.Ordinal);
+        Assert.Contains("AddProblemDetails", program, StringComparison.Ordinal);
+        Assert.Contains("/openapi/v1.json", program, StringComparison.Ordinal);
+        Assert.Contains("/scalar", program, StringComparison.Ordinal);
     }
 
     private static string FindRepositoryRoot(string start)
