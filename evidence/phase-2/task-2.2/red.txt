@@ -1,0 +1,1 @@
+RED: Task22ContractsTests initially failed because Result, ProblemError and ListProjects were undefined.
