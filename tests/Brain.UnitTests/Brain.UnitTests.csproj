@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Brain.Domain\Brain.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Brain.Application\Brain.Application.csproj" />
     <ProjectReference Include="..\..\src\Brain.SharedKernel\Brain.SharedKernel.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit" />
