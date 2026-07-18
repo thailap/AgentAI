@@ -1,0 +1,1 @@
+Initial RED expected before Worker project/scaffolding: project and orchestration contracts absent.

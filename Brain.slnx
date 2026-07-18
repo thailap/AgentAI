@@ -6,6 +6,7 @@
     <Project Path="src/Brain.Infrastructure/Brain.Infrastructure.csproj" />
     <Project Path="src/Brain.Mcp/Brain.Mcp.csproj" />
     <Project Path="src/Brain.SharedKernel/Brain.SharedKernel.csproj" />
+    <Project Path="src/Brain.Worker/Brain.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Brain.ContractTests/Brain.ContractTests.csproj" />
