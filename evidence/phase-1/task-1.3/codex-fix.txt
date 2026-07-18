@@ -1,0 +1,1 @@
+Codex objection remediation: grant state + hash verification added; full unit tests pass.
