@@ -8,6 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\src\Brain.Bootstrap\Brain.Bootstrap.csproj" />
+    <ProjectReference Include="..\..\src\Brain.Api\Brain.Api.csproj" />
     <ProjectReference Include="..\..\src\Brain.Infrastructure\Brain.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Brain.Application\Brain.Application.csproj" />
     <PackageReference Include="coverlet.collector" />

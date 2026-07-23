@@ -7,10 +7,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="TestAssets\**\*.cs" />
     <ProjectReference Include="..\..\src\Brain.Domain\Brain.Domain.csproj" />
     <ProjectReference Include="..\..\src\Brain.Application\Brain.Application.csproj" />
     <ProjectReference Include="..\..\src\Brain.Infrastructure\Brain.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Brain.Worker\Brain.Worker.csproj" />
     <ProjectReference Include="..\..\src\Brain.SharedKernel\Brain.SharedKernel.csproj" />
+    <ProjectReference Include="TestAssets\AgyTestProcess\AgyTestProcess.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.runner.visualstudio" />

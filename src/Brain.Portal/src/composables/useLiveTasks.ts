@@ -1,4 +1,4 @@
-import { onMounted, onUnmounted, ref } from 'vue'
+﻿import { onMounted, onUnmounted, ref } from 'vue'
 import { createBrainClient, type ApiTask, type TaskScope } from '../api/brainClient'
 export function useLiveTasks(baseUrl:string|undefined, scope:TaskScope|undefined){
   const tasks=ref<ApiTask[]>([]); const loading=ref(false); const error=ref<string>(); const offline=ref(!baseUrl || !scope?.workspaceId || !scope.projectId); const controller=ref<AbortController>()

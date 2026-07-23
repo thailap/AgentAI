@@ -1,5 +1,14 @@
 <Project>
+  <!-- Test-only isolated output can be created beneath src during hosted API
+       verification. Never treat those generated artifacts as publish content. -->
+  <ItemGroup>
+    <Compile Remove="artifacts\**\*" />
+    <Content Remove="artifacts\**\*" />
+    <None Remove="artifacts\**\*" />
+    <EmbeddedResource Remove="artifacts\**\*" />
+  </ItemGroup>
   <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);artifacts/**;**/artifacts/**</DefaultItemExcludes>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>

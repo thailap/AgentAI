@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- Verification artifacts can be emitted beneath this project; they are never source files. -->
+  <ItemGroup>
+    <Compile Remove="artifacts\**\*.cs;obj\**\*.cs;..\..\evidence\**\*.cs" />
+  </ItemGroup>
+
 </Project>

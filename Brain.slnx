@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Brain.Api/Brain.Api.csproj" />
+    <Project Path="src/Brain.Bootstrap/Brain.Bootstrap.csproj" />
     <Project Path="src/Brain.Application/Brain.Application.csproj" />
     <Project Path="src/Brain.Domain/Brain.Domain.csproj" />
     <Project Path="src/Brain.Infrastructure/Brain.Infrastructure.csproj" />
